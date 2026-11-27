@@ -44,10 +44,11 @@ h1 { text-align: center; margin-bottom: 20px; font-size: 1.8rem;
 .nav button { padding: 10px 16px; background: var(--card); border: 1px solid var(--border); color: var(--mint); border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 14px; }
 .nav button:hover { background: var(--hover); border-color: var(--mint); }
 
-.week-grid { display: grid; grid-template-columns: 100px repeat(7, 1fr); gap: 8px; background: var(--card); padding: 12px; border-radius: 12px; border: 1px solid var(--border); }
-.week-grid > div { padding: 10px; background: var(--bg); border-radius: 8px; min-height: 130px; font-size: 14px; }
-.week-grid .header { background: rgba(168,230,207,0.1); color: var(--mint); font-weight: bold; text-align: center; min-height: auto; font-size: 13px; display: flex; align-items: center; justify-content: center; padding: 10px 4px; }
-.week-grid .row-label { background: rgba(199,185,255,0.1); color: var(--lav); font-weight: bold; display: flex; align-items: center; justify-content: center; font-size: 13px; text-align: center; }
+/* --- VUE DESKTOP (GRILLE) --- */
+.week-grid-desktop { display: grid; grid-template-columns: 100px repeat(7, 1fr); gap: 8px; background: var(--card); padding: 12px; border-radius: 12px; border: 1px solid var(--border); }
+.week-grid-desktop > div { padding: 10px; background: var(--bg); border-radius: 8px; min-height: 130px; font-size: 14px; }
+.week-grid-desktop .header { background: rgba(168,230,207,0.1); color: var(--mint); font-weight: bold; text-align: center; min-height: auto; font-size: 13px; display: flex; align-items: center; justify-content: center; padding: 10px 4px; }
+.week-grid-desktop .row-label { background: rgba(199,185,255,0.1); color: var(--lav); font-weight: bold; display: flex; align-items: center; justify-content: center; font-size: 13px; text-align: center; }
 
 .meal-cell { cursor: pointer; position: relative; border: 1px solid transparent; transition: 0.2s; display: flex; flex-direction: column; touch-action: manipulation; }
 .meal-cell:hover { background: var(--hover); border-color: var(--mint); }
@@ -70,6 +71,28 @@ h1 { text-align: center; margin-bottom: 20px; font-size: 1.8rem;
 .meal-meta .time { color: var(--peach); font-weight: bold; }
 .meal-meta .ings { display: block; color: var(--mint); margin-top: 4px; line-height: 1.3; word-break: break-word; }
 
+/* --- VUE MOBILE (CARTES) --- */
+.week-grid-mobile { display: flex; flex-direction: column; gap: 12px; }
+.mobile-day-card { background: var(--card); border-radius: 12px; border: 1px solid var(--border); overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+.mobile-day-header { background: rgba(168,230,207,0.1); color: var(--mint); padding: 10px 15px; font-weight: bold; font-size: 14px; border-bottom: 1px solid var(--border); }
+.mobile-meal-row { display: flex; align-items: center; padding: 12px 15px; border-bottom: 1px solid rgba(255,255,255,0.05); cursor: pointer; transition: background 0.2s; }
+.mobile-meal-row:last-child { border-bottom: none; }
+.mobile-meal-row:active { background: var(--hover); }
+.mobile-meal-row.done { opacity: 0.5; }
+.mobile-meal-row.done .mobile-meal-name { text-decoration: line-through; }
+.mobile-meal-icon { font-size: 18px; margin-right: 12px; flex-shrink: 0; }
+.mobile-meal-content { flex: 1; min-width: 0; }
+.mobile-meal-name { font-weight: 600; font-size: 14px; color: var(--text); word-break: break-word; }
+.mobile-meal-meta { font-size: 11px; color: var(--dim); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mobile-meal-meta .time { color: var(--peach); font-weight: bold; }
+.mobile-meal-meta .ings { color: var(--mint); }
+.mobile-meal-empty { color: var(--dim); font-size: 13px; font-style: italic; }
+.mobile-meal-actions { display: flex; align-items: center; gap: 12px; margin-left: 10px; flex-shrink: 0; }
+.meal-check-mobile { width: 22px; height: 22px; accent-color: var(--mint); cursor: pointer; }
+.btn-swap-mobile { color: var(--sky); font-size: 18px; font-weight: bold; cursor: pointer; padding: 4px; }
+.btn-del-mobile { color: var(--rose); font-size: 16px; font-weight: bold; cursor: pointer; padding: 4px; }
+
+/* --- RESTE DU SITE --- */
 .btn-add { padding: 10px 20px; background: var(--mint); color: #1a1d24; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.2s; font-family: inherit; font-size: 14px; }
 .btn-add:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(168,230,207,0.3); }
 
@@ -114,7 +137,11 @@ h1 { text-align: center; margin-bottom: 20px; font-size: 1.8rem;
 .ing-row input { margin-bottom: 0; }
 .ing-row button { background: transparent; border: 1px solid var(--rose); color: var(--rose); border-radius: 8px; padding: 0 14px; cursor: pointer; font-size: 14px; }
 
-@media (max-width: 900px) {
+.import-box { background: rgba(184,224,255,0.05); border: 1px dashed var(--sky); padding: 12px; border-radius: 8px; margin-bottom: 15px; }
+.import-box input { margin-bottom: 8px; font-size: 13px; }
+.import-box button { width: 100%; padding: 8px; background: var(--sky); color: var(--bg); border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 13px; }
+
+@media (max-width: 768px) {
   body { padding: 15px 10px; padding-bottom: 70px; }
   h1 { font-size: 1.5rem; margin-bottom: 10px; }
   .tabs { gap: 6px; }
@@ -122,15 +149,7 @@ h1 { text-align: center; margin-bottom: 20px; font-size: 1.8rem;
   .nav { gap: 8px; }
   .nav strong { font-size: 0.9rem; min-width: 130px; }
   .nav button { padding: 8px 12px; font-size: 12px; }
-
-  .week-grid { display: block; overflow-x: auto; padding: 8px; white-space: nowrap; -webkit-overflow-scrolling: touch; }
-  .week-grid > div { display: inline-block; vertical-align: top; width: 105px; min-height: 110px; font-size: 13px; white-space: normal; padding: 8px; }
-  .week-grid .header, .week-grid .row-label { width: 75px; font-size: 11px; }
-  .week-grid .header:first-child { width: 75px; }
-  .meal-check, .meal-cell .btn-del, .meal-cell .btn-swap { display: block; }
-  .meal-name { font-size: 12px; padding-left: 22px; }
-  .meal-meta { font-size: 10px; padding-left: 22px; }
-
+  
   .month-grid { padding: 6px; gap: 3px; }
   .month-grid > div { padding: 4px; min-height: 60px; font-size: 10px; }
   .month-grid .header { font-size: 10px; padding: 6px 2px; }
@@ -170,7 +189,8 @@ h1 { text-align: center; margin-bottom: 20px; font-size: 1.8rem;
     <strong id="weekLabel"></strong>
     <button onclick="changeWeek(1)">▶</button>
   </div>
-  <div class="week-grid" id="weekGrid"></div>
+  <!-- Le conteneur s'adapte : grille sur PC, liste sur mobile -->
+  <div id="weekGrid"></div>
 </div>
 
 <div class="section" id="tab-recipes">
@@ -224,6 +244,11 @@ h1 { text-align: center; margin-bottom: 20px; font-size: 1.8rem;
 <div class="modal" id="recipeModal">
   <div class="modal-content">
     <h3 id="recipeModalTitle">Nouvelle recette</h3>
+    <div class="import-box">
+      <label style="font-size:12px; color:var(--dim); display:block; margin-bottom:4px;">Importer depuis un lien (Marmiton, etc.)</label>
+      <input type="url" id="importUrl" placeholder="https://www.marmiton.org/recettes/...">
+      <button onclick="importRecipeFromUrl()" id="importBtn">🔗 Importer les données</button>
+    </div>
     <input type="text" id="rName" placeholder="Nom (ex : Lasagnes)">
     <input type="number" id="rTime" placeholder="Temps de préparation (min)" min="0">
     <label style="font-size:13px; color:var(--dim); display:block; margin-bottom:8px;">Ingrédients</label>
@@ -252,12 +277,10 @@ h1 { text-align: center; margin-bottom: 20px; font-size: 1.8rem;
 
 <div id="save-status">Sauvegardé ✅</div>
 
-<!-- FIREBASE SDK -->
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 
 <script>
-// CONFIGURATION FIREBASE
 const firebaseConfig = {
   apiKey: "AIzaSyDjhC9zOV1zvyqtQS57aRZc84SsREfoH43w",
   authDomain: "planificateur-repas-9f241.firebaseapp.com",
@@ -270,11 +293,7 @@ const firebaseConfig = {
 
 let db = null;
 let familleId = null;
-
-try {
-  firebase.initializeApp(firebaseConfig);
-  db = firebase.database();
-} catch(e) { console.error("Firebase init error", e); }
+try { firebase.initializeApp(firebaseConfig); db = firebase.database(); } catch(e) { console.error(e); }
 
 function getFamilleId() {
   const params = new URLSearchParams(window.location.search);
@@ -284,9 +303,7 @@ function getFamilleId() {
     localStorage.setItem('familleId', id);
     params.set('famille', id);
     window.history.replaceState({}, '', '?' + params.toString());
-  } else {
-    localStorage.setItem('familleId', id);
-  }
+  } else { localStorage.setItem('familleId', id); }
   return id;
 }
 familleId = getFamilleId();
@@ -295,7 +312,7 @@ let state = { recipes: [], meals: {}, mealsDone: {}, events: {}, shopping: [] };
 let weekStart = getMonday(new Date());
 let monthDate = new Date();
 let editMealKey = null, editRecIdx = -1, swapSrcKey = null, editEventKey = null;
-let saveTimeout;
+let saveTimeout, resizeTimeout;
 let isRemoteUpdate = false;
 
 function getMonday(d) {
@@ -308,9 +325,7 @@ function esc(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&
 
 function save() {
   localStorage.setItem('planner', JSON.stringify(state));
-  if (db && !isRemoteUpdate) {
-    db.ref('familles/' + familleId + '/planner').set(state).catch(e => console.error("Erreur Firebase", e));
-  }
+  if (db && !isRemoteUpdate) db.ref('familles/' + familleId + '/planner').set(state).catch(e => console.error(e));
   const status = document.getElementById('save-status');
   status.classList.add('show');
   clearTimeout(saveTimeout);
@@ -327,13 +342,7 @@ function load() {
 function applyRemoteState(remote) {
   if (!remote) return;
   isRemoteUpdate = true;
-  state = { 
-    recipes: remote.recipes || [],
-    meals: remote.meals || {},
-    mealsDone: remote.mealsDone || {},
-    events: remote.events || {},
-    shopping: remote.shopping || []
-  };
+  state = { recipes: remote.recipes || [], meals: remote.meals || {}, mealsDone: remote.mealsDone || {}, events: remote.events || {}, shopping: remote.shopping || [] };
   state.recipes = state.recipes.map(r => typeof r === 'string' ? { name: r, prepTime: 0, ingredients: [] } : r);
   localStorage.setItem('planner', JSON.stringify(state));
   renderWeek(); renderRecipes(); renderMonth(); renderShop();
@@ -350,21 +359,118 @@ function closeModal(id) { document.getElementById(id).classList.remove('active')
 
 function changeWeek(n) { weekStart = addDays(weekStart, n * 7); renderWeek(); }
 
+// Détection de redimensionnement de l'écran (ex: rotation du téléphone)
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimeout);
+  resizeTimeout = setTimeout(() => { renderWeek(); }, 250);
+});
+
 function renderWeek() {
-  const grid = document.getElementById('weekGrid'); grid.innerHTML = ''; 
-  const days = ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+  const grid = document.getElementById('weekGrid'); grid.innerHTML = '';
+  const days = ['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
   const wEnd = addDays(weekStart, 6);
   document.getElementById('weekLabel').textContent = 
     weekStart.toLocaleDateString('fr-FR',{day:'numeric',month:'short'}) + ' → ' + 
     wEnd.toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});
 
+  if (window.innerWidth <= 768) {
+    renderWeekMobile(grid, days);
+  } else {
+    renderWeekDesktop(grid, days);
+  }
+}
+
+// --- VUE MOBILE (Cartes verticales) ---
+function renderWeekMobile(grid, days) {
+  grid.className = 'week-grid-mobile';
+  for (let i=0; i<7; i++) {
+    const d = addDays(weekStart, i);
+    const card = document.createElement('div');
+    card.className = 'mobile-day-card';
+
+    const header = document.createElement('div');
+    header.className = 'mobile-day-header';
+    header.textContent = days[i] + ' ' + d.getDate();
+    card.appendChild(header);
+
+    ['lunch','dinner'].forEach(type => {
+      const key = fmt(d) + '_' + type;
+      const meal = state.meals[key] || '';
+      const isDone = state.mealsDone[key] || false;
+
+      const row = document.createElement('div');
+      row.className = 'mobile-meal-row';
+      if (isDone) row.classList.add('done');
+
+      const icon = document.createElement('div');
+      icon.className = 'mobile-meal-icon';
+      icon.textContent = type === 'lunch' ? '🌞' : '🌙';
+
+      const content = document.createElement('div');
+      content.className = 'mobile-meal-content';
+      if (meal) {
+        let html = `<div class="mobile-meal-name">${esc(meal)}</div>`;
+        const r = state.recipes.find(x => x.name === meal);
+        if (r) {
+          let m = '<div class="mobile-meal-meta">';
+          if (r.prepTime) m += `<span class="time">⏱ ${r.prepTime} min</span> `;
+          if (r.ingredients.length) {
+            const sum = r.ingredients.map(i => `${i.qty} ${i.name}`.trim()).join(', ');
+            m += `<span class="ings" title="${esc(sum)}">🛒 ${esc(sum)}</span>`;
+          }
+          html += m + '</div>';
+        }
+        content.innerHTML = html;
+      } else {
+        content.innerHTML = '<div class="mobile-meal-empty">+ Ajouter un repas</div>';
+      }
+
+      const actions = document.createElement('div');
+      actions.className = 'mobile-meal-actions';
+
+      if (meal) {
+        const check = document.createElement('input');
+        check.type = 'checkbox'; check.className = 'meal-check-mobile'; check.checked = isDone;
+        check.onclick = (e) => {
+          e.stopPropagation();
+          state.mealsDone[key] = check.checked;
+          if (!check.checked) delete state.mealsDone[key];
+          save(); renderWeek();
+        };
+        actions.appendChild(check);
+
+        const swp = document.createElement('span');
+        swp.className = 'btn-swap-mobile'; swp.textContent = '⇄';
+        swp.onclick = (e) => { e.stopPropagation(); openSwapModal(key); };
+        actions.appendChild(swp);
+
+        const del = document.createElement('span');
+        del.className = 'btn-del-mobile'; del.textContent = '✕';
+        del.onclick = (e) => { e.stopPropagation(); if(confirm('Supprimer ?')){ delete state.meals[key]; delete state.mealsDone[key]; save(); renderWeek(); } };
+        actions.appendChild(del);
+      }
+
+      row.onclick = () => openMealModal(key, d, type);
+      row.appendChild(icon);
+      row.appendChild(content);
+      row.appendChild(actions);
+      card.appendChild(row);
+    });
+    grid.appendChild(card);
+  }
+}
+
+// --- VUE DESKTOP (Grille classique) ---
+function renderWeekDesktop(grid, days) {
+  grid.className = 'week-grid-desktop';
+  
   const emptyHeader = document.createElement('div'); emptyHeader.className = 'header';
   grid.appendChild(emptyHeader);
 
   for (let i=0; i<7; i++) {
     const d = addDays(weekStart, i);
     const h = document.createElement('div');
-    h.className = 'header'; h.textContent = days[i] + ' ' + d.getDate();
+    h.className = 'header'; h.textContent = days[i].substring(0,3) + ' ' + d.getDate();
     grid.appendChild(h);
   }
 
@@ -552,17 +658,59 @@ function saveRecipe() {
 }
 function delRecipe(i) { if(confirm('Supprimer ?')) { state.recipes.splice(i, 1); save(); renderRecipes(); } }
 
-function changeMonth(n) { monthDate.setMonth(monthDate.getMonth() + n); renderMonth(); }
+async function importRecipeFromUrl() {
+  const url = document.getElementById('importUrl').value.trim();
+  if (!url) return alert('Veuillez coller un lien.');
+  const btn = document.getElementById('importBtn');
+  const originalText = btn.textContent;
+  btn.textContent = '⏳ Chargement...';
+  btn.disabled = true;
 
+  try {
+    const proxyUrl = 'https://api.allorigins.win/get?url=' + encodeURIComponent(url);
+    const response = await fetch(proxyUrl);
+    const data = await response.json();
+    if (!data.contents) throw new Error('Impossible de lire la page.');
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(data.contents, 'text/html');
+    const scripts = doc.querySelectorAll('script[type="application/ld+json"]');
+    let recipeData = null;
+    for (let script of scripts) {
+      try {
+        const json = JSON.parse(script.textContent);
+        const graph = json['@graph'] || [json];
+        const recipeNode = graph.find(node => node['@type'] === 'Recipe');
+        if (recipeNode) { recipeData = recipeNode; break; }
+      } catch(e) {}
+    }
+    if (!recipeData) throw new Error('Aucune recette trouvée.');
+    document.getElementById('rName').value = recipeData.name || '';
+    if (recipeData.prepTime) {
+      const match = recipeData.prepTime.match(/PT(\d+)M/);
+      if (match) document.getElementById('rTime').value = match[1];
+    }
+    const list = document.getElementById('ingredientsList');
+    list.innerHTML = '';
+    if (recipeData.recipeIngredient && recipeData.recipeIngredient.length > 0) {
+      recipeData.recipeIngredient.forEach(ing => addIngredientRow('', ing));
+    } else { addIngredientRow(); }
+    btn.textContent = '✅ Importé !';
+    setTimeout(() => btn.textContent = originalText, 2000);
+    document.getElementById('importUrl').value = '';
+  } catch (error) {
+    alert('❌ Erreur : ' + error.message + '\n\nRemplissez la recette manuellement.');
+    btn.textContent = originalText;
+  } finally { btn.disabled = false; }
+}
+
+function changeMonth(n) { monthDate.setMonth(monthDate.getMonth() + n); renderMonth(); }
 function renderMonth() {
   const grid = document.getElementById('monthGrid'); grid.innerHTML = '';
   document.getElementById('monthLabel').textContent = monthDate.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
   grid.innerHTML = ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'].map(d => `<div class="header">${d}</div>`).join('');
-  
   const first = new Date(monthDate.getFullYear(), monthDate.getMonth(), 1);
   const start = addDays(first, -(first.getDay() || 7) + 1);
   const today = fmt(new Date());
-
   for (let i=0; i<42; i++) {
     const d = addDays(start, i), k = fmt(d), isOther = d.getMonth() !== monthDate.getMonth();
     const cell = document.createElement('div');
@@ -572,7 +720,6 @@ function renderMonth() {
     grid.appendChild(cell);
   }
 }
-
 function openEventModal(key, date) {
   editEventKey = key;
   const current = state.events[key] || '';
@@ -582,19 +729,15 @@ function openEventModal(key, date) {
   document.getElementById('eventModal').classList.add('active');
   setTimeout(() => document.getElementById('eventText').focus(), 100);
 }
-
 function saveEvent() {
   if (!editEventKey) return;
   const val = document.getElementById('eventText').value.trim();
-  if (val) state.events[editEventKey] = val;
-  else delete state.events[editEventKey];
+  if (val) state.events[editEventKey] = val; else delete state.events[editEventKey];
   save(); renderMonth(); closeModal('eventModal'); editEventKey = null;
 }
-
 function deleteEvent() {
   if (editEventKey && confirm('Supprimer cet événement ?')) {
-    delete state.events[editEventKey];
-    save(); renderMonth(); closeModal('eventModal'); editEventKey = null;
+    delete state.events[editEventKey]; save(); renderMonth(); closeModal('eventModal'); editEventKey = null;
   }
 }
 
@@ -622,11 +765,7 @@ if (db) {
   const ref = db.ref('familles/' + familleId + '/planner');
   ref.on('value', (snapshot) => {
     const remote = snapshot.val();
-    if (remote) {
-      applyRemoteState(remote);
-    } else {
-      ref.set(state);
-    }
+    if (remote) { applyRemoteState(remote); } else { ref.set(state); }
   });
 }
 </script>
